@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const controller = require("../controllers/chatController");
+const { verificarAutenticacao } = require("../middleware/authMiddleware");
+router.use(verificarAutenticacao);
+router.get("/conversas", controller.listarConversas);
+router.post("/conversas", controller.criarConversa);
+router.get("/conversas/:id/mensagens", controller.listarMensagens);
+router.post("/conversas/:id/mensagens", controller.enviarMensagem);
+module.exports = router;

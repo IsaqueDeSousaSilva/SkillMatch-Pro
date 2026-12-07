@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SkillMatch Pro | Encontre o profissional ideal</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <a href="#" class="logo">SkillMatch <span>Pro</span></a>
+
+        <div class="nav-buttons">
+          <button id="btnTema" class="btn-secondary" type="button">
+            🌙 Modo escuro
+          </button>
+
+          <div id="botoes-autenticacao">
+            <button id="btnLogin">Entrar</button>
+            <button id="btnCadastro" class="btn-primary">Criar conta</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-content">
+          <span class="tag">Conectando pessoas e profissionais</span>
+
+          <h1>Encontre o profissional ideal para o que você precisa.</h1>
+
+          <p>
+            Contrate serviços com praticidade, segurança e confiança. Tudo em um
+            só lugar.
+          </p>
+
+          <div class="hero-buttons">
+            <button id="btnBuscar" class="btn-primary">
+              Encontrar profissionais
+            </button>
+
+            <button id="btnOferecer" class="btn-secondary">
+              Oferecer meus serviços
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="about">
+        <h2>Como funciona o SkillMatch Pro?</h2>
+
+        <p>
+          Uma plataforma que aproxima clientes e profissionais autônomos,
+          facilitando a contratação e o gerenciamento de serviços.
+        </p>
+      </section>
+
+      <section id="login-section" class="form-section hidden">
+        <div class="form-container">
+          <h2>Bem-vindo de volta!</h2>
+          <p>Acesse sua conta para continuar.</p>
+
+          <form id="formLogin">
+            <label for="loginEmail">E-mail</label>
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              placeholder="Digite seu e-mail"
+            />
+
+            <label for="loginPassword">Senha</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="Digite sua senha"
+            />
+
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+
+          <p>
+            Ainda não tem conta?
+            <a href="#" id="linkCadastro">Cadastre-se</a>
+          </p>
+
+          <button id="btnVoltarLogin" class="btn-text">Voltar ao início</button>
+        </div>
+      </section>
+
+      <section id="cadastro-section" class="form-section hidden">
+        <div class="form-container">
+          <h2>Crie sua conta</h2>
+          <p>Faça parte do SkillMatch Pro.</p>
+
+          <form id="formCadastro">
+            <label for="cadastroNome">Nome completo</label>
+            <input
+              type="text"
+              id="cadastroNome"
+              required
+              placeholder="Digite seu nome"
+            />
+
+            <label for="cadastroEmail">E-mail</label>
+            <input
+              type="email"
+              id="cadastroEmail"
+              required
+              placeholder="Digite seu e-mail"
+            />
+
+            <label for="cadastroSenha">Senha</label>
+            <input
+              type="password"
+              id="cadastroSenha"
+              required
+              minlength="8"
+              placeholder="Mínimo de 8 caracteres"
+            />
+
+            <label for="cadastroTelefone">Telefone</label>
+            <input
+              type="tel"
+              id="cadastroTelefone"
+              placeholder="Digite seu telefone"
+            />
+
+            <label for="cadastroCidade">Cidade</label>
+            <input
+              type="text"
+              id="cadastroCidade"
+              placeholder="Digite sua cidade"
+            />
+
+            <label for="cadastroTipo">Tipo de conta</label>
+            <select id="cadastroTipo" required>
+              <option value="">Selecione uma opção</option>
+              <option value="cliente">Quero contratar serviços</option>
+              <option value="profissional">Quero oferecer serviços</option>
+            </select>
+
+            <button type="submit" class="btn-primary">Criar minha conta</button>
+          </form>
+
+          <p>
+            Já possui uma conta?
+            <a href="#" id="linkLogin">Entrar</a>
+          </p>
+
+          <button id="btnVoltarCadastro" class="btn-text">
+            Voltar ao início
+          </button>
+        </div>
+      </section>
+
+      <section id="painel-cliente" class="dashboard hidden">
+        <div class="dashboard-topbar">
+          <button
+            id="topbar-notificacoes-cliente"
+            class="topbar-bell"
+            type="button"
+            aria-label="Notificações"
+          >
+            <span>🔔</span>
+            <i class="topbar-bell-dot"></i>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="profile-menu-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              <img
+                class="topbar-avatar"
+                data-user-avatar
+                alt="Foto de perfil"
+              />
+              <span class="topbar-user-info">
+                <strong data-user-name>Usuário</strong>
+                <small data-user-role-label>Perfil cliente</small>
+              </span>
+              <span class="profile-menu-arrow">⌄</span>
+            </button>
+
+            <div class="profile-dropdown hidden">
+              <button type="button" data-profile-action="settings">
+                ⚙ Configurações
+              </button>
+              <button type="button" data-profile-action="help">
+                ⓘ Preciso de ajuda
+              </button>
+              <button type="button" data-profile-action="theme">
+                ☀️ Modo claro
+              </button>
+              <button
+                type="button"
+                class="dropdown-logout"
+                data-profile-action="logout"
+              >
+                ⇥ Sair
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-header">
+          <div>
+            <span class="tag">Área do cliente</span>
+            <h1>Bem-vindo, <span id="nome-cliente"></span>!</h1>
+            <p>Encontre profissionais e acompanhe seus serviços.</p>
+          </div>
+        </div>
+
+        <aside class="dashboard-menu sidebar-menu" aria-label="Menu do cliente">
+          <a href="#" class="sidebar-brand"> SkillMatch <span>Pro</span> </a>
+          <div class="sidebar-title">MENU PRINCIPAL</div>
+          <button id="btn-buscar-servicos" class="sidebar-link" type="button">
+            <span>⌕</span> Buscar profissionais
+          </button>
+          <button id="btn-favoritos" class="sidebar-link" type="button">
+            <span>♡</span> Favoritos
+          </button>
+          <button id="btn-meus-agendamentos" class="sidebar-link" type="button">
+            <span>▦</span> Agendamentos
+          </button>
+          <button id="btn-mensagens-cliente" class="sidebar-link" type="button">
+            <span>✉</span> Mensagens
+          </button>
+          <button
+            id="btn-confirmar-servicos"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>✓</span> Comprovações
+          </button>
+          <button id="btn-avaliar-servicos" class="sidebar-link" type="button">
+            <span>☆</span> Minhas avaliações
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">FINANCEIRO</div>
+          <button
+            id="btn-pagamentos-cliente"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>▤</span> Pagamentos
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">CONTA E ATENDIMENTO</div>
+          <button id="btn-suporte-cliente" class="sidebar-link" type="button">
+            <span>☏</span> Suporte e denúncias
+          </button>
+          <button id="btn-perfil-cliente" class="sidebar-link" type="button">
+            <span>◉</span> Meu perfil
+          </button>
+        </aside>
+        <div class="dashboard-content">
+          <div id="inicio-cliente-dashboard" class="dashboard-welcome">
+            <h2>Visão geral</h2>
+            <p>
+              Escolha uma opção no menu para acompanhar seus serviços e sua
+              conta.
+            </p>
+          </div>
+
+          <div id="area-favoritos" class="dashboard-section hidden">
+            <h2>Meus profissionais favoritos</h2>
+            <div id="lista-favoritos" class="dashboard-cards"></div>
+          </div>
+
+          <div id="area-confirmar-servicos" class="dashboard-section hidden">
+            <h2>Comprovações aguardando sua confirmação</h2>
+            <p>
+              Confira a foto enviada pelo profissional. Ao confirmar, o serviço
+              será concluído e ficará disponível para avaliação.
+            </p>
+            <div id="lista-comprovacoes"></div>
+          </div>
+
+          <div id="area-avaliar-servicos" class="dashboard-section hidden">
+            <h2>Avaliar serviços concluídos</h2>
+            <div id="lista-servicos-avaliacao"></div>
+          </div>
+
+          <div id="area-meus-agendamentos" class="hidden">
+            <h2>Meus agendamentos</h2>
+            <div id="lista-meus-agendamentos"></div>
+          </div>
+
+          <div id="area-catalogo" class="hidden">
+            <h2>Encontre serviços</h2>
+            <p>Confira os serviços oferecidos pelos nossos profissionais.</p>
+
+            <div class="form-group">
+              <label for="pesquisa-servico">Pesquisar serviço</label>
+              <input
+                type="text"
+                id="pesquisa-servico"
+                placeholder="Digite o nome do serviço ou profissional"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="filtro-categoria">Filtrar por categoria</label>
+              <select id="filtro-categoria">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+
+            <div id="lista-catalogo" class="dashboard-cards">
+              <p>Carregando serviços...</p>
+            </div>
+          </div>
+
+          <div id="area-perfil-publico" class="hidden">
+            <h2>Perfil do profissional</h2>
+
+            <div id="conteudo-perfil-publico"></div>
+
+            <button id="btn-fechar-perfil-publico" class="btn-secondary">
+              Voltar ao catálogo
+            </button>
+          </div>
+
+          <div id="area-agendamento" class="hidden">
+            <h2>Solicitar agendamento</h2>
+
+            <p id="servico-agendamento"></p>
+
+            <form id="form-agendamento">
+              <label for="data-agendamento">Escolha a data</label>
+              <input type="date" id="data-agendamento" required />
+
+              <label>Horários disponíveis</label>
+              <div id="horarios-disponiveis">
+                <p>Selecione uma data para consultar os horários.</p>
+              </div>
+
+              <input type="hidden" id="horario-selecionado" />
+
+              <label for="observacoes-agendamento">Observações</label>
+              <textarea
+                id="observacoes-agendamento"
+                placeholder="Descreva algum detalhe importante..."
+              ></textarea>
+
+              <button type="submit" class="btn-primary">
+                Enviar solicitação
+              </button>
+
+              <button
+                type="button"
+                id="btn-cancelar-agendamento"
+                class="btn-secondary"
+              >
+                Cancelar
+              </button>
+            </form>
+          </div>
+
+          <div id="area-pagamentos-cliente" class="hidden">
+            <h2>Pagamentos</h2>
+
+            <h3>Serviços aguardando pagamento</h3>
+            <div id="lista-pagamentos-pendentes"></div>
+
+            <h3>Histórico de pagamentos</h3>
+            <div id="historico-pagamentos-cliente"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="painel-profissional" class="dashboard hidden">
+        <div class="dashboard-topbar">
+          <button
+            id="topbar-notificacoes-profissional"
+            class="topbar-bell"
+            type="button"
+            aria-label="Notificações"
+          >
+            <span>🔔</span>
+            <i class="topbar-bell-dot"></i>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="profile-menu-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              <img
+                class="topbar-avatar"
+                data-user-avatar
+                alt="Foto de perfil"
+              />
+              <span class="topbar-user-info">
+                <strong data-user-name>Usuário</strong>
+                <small data-user-role-label>Perfil profissional</small>
+              </span>
+              <span class="profile-menu-arrow">⌄</span>
+            </button>
+
+            <div class="profile-dropdown hidden">
+              <button type="button" data-profile-action="settings">
+                ⚙ Configurações
+              </button>
+              <button type="button" data-profile-action="help">
+                ⓘ Preciso de ajuda
+              </button>
+              <button type="button" data-profile-action="theme">
+                ☀️ Modo claro
+              </button>
+              <button
+                type="button"
+                class="dropdown-logout"
+                data-profile-action="logout"
+              >
+                ⇥ Sair
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-header">
+          <div>
+            <span class="tag">Área do profissional</span>
+            <h1>Bem-vindo, <span id="nome-profissional"></span>!</h1>
+            <p>Gerencie seus serviços e acompanhe seus clientes.</p>
+          </div>
+        </div>
+
+        <aside
+          class="dashboard-menu sidebar-menu"
+          aria-label="Menu do profissional"
+        >
+          <a href="#" class="sidebar-brand"> SkillMatch <span>Pro</span> </a>
+          <div class="sidebar-title">MEU NEGÓCIO</div>
+          <button
+            id="btn-gerenciar-servicos"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>▣</span> Meus serviços
+          </button>
+          <button id="btn-editar-perfil" class="sidebar-link" type="button">
+            <span>◉</span> Meu perfil
+          </button>
+          <button id="btn-desempenho" class="sidebar-link" type="button">
+            <span>▥</span> Desempenho
+          </button>
+<button
+  id="btn-toggle-disponibilidade"
+  class="sidebar-link"
+  type="button"
+>
+  <span class="sidebar-icon">◷</span>
+  <span id="texto-toggle-disponibilidade">Configurar horários</span>
+</button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">ATENDIMENTO</div>
+          <button
+            id="btn-agendamentos-profissional"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>▦</span> Agendamentos
+          </button>
+          <button
+            id="btn-mensagens-profissional"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>✉</span> Mensagens
+          </button>
+          <button
+            id="btn-avaliacoes-profissional"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>☆</span> Avaliações
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">FINANCEIRO</div>
+          <button
+            id="btn-pagamentos-profissional"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>▤</span> Pagamentos recebidos
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">CONTA E ATENDIMENTO</div>
+          <button
+            id="btn-suporte-profissional"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>☏</span> Suporte e denúncias
+          </button>
+        </aside>
+        <div class="dashboard-content">
+          <div id="inicio-profissional-dashboard" class="dashboard-welcome">
+            <h2>Visão geral</h2>
+            <p>
+              Gerencie seus serviços, acompanhe seus clientes e consulte seus
+              resultados pelo menu.
+            </p>
+          </div>
+
+          <div id="conteudo-disponibilidade" class="dashboard-section hidden">
+            <h2>Minha disponibilidade</h2>
+            <div id="lista-horarios-disponibilidade"></div>
+
+            <button
+              type="button"
+              id="btn-salvar-disponibilidade"
+              class="btn-primary"
+            >
+              Salvar disponibilidade
+            </button>
+
+            <p id="mensagem-disponibilidade"></p>
+          </div>
+
+          <div
+            id="area-avaliacoes-profissional"
+            class="dashboard-section hidden"
+          >
+            <h2>Avaliações recebidas</h2>
+            <div id="lista-avaliacoes-profissional"></div>
+          </div>
+
+          <div
+            id="area-desempenho-profissional"
+            class="dashboard-section hidden"
+          >
+            <h2>Painel de desempenho</h2>
+            <div id="metricas-profissional" class="metrics-grid"></div>
+          </div>
+          <div id="area-agendamentos-profissional" class="hidden">
+            <h2>Solicitações de agendamento</h2>
+            <div id="lista-agendamentos-profissional"></div>
+          </div>
+
+          <div id="area-servicos" class="hidden">
+            <h2>Gerenciar meus serviços</h2>
+            <p>Cadastre e visualize os serviços que você oferece.</p>
+
+            <div class="form-container">
+              <h3>Cadastrar novo serviço</h3>
+
+              <form id="form-servico">
+                <div class="form-group">
+                  <label for="titulo-servico">Nome do serviço</label>
+                  <input
+                    type="text"
+                    id="titulo-servico"
+                    placeholder="Ex: Instalação elétrica"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="categoria-servico">Categoria</label>
+                  <select id="categoria-servico" required>
+                    <option value="">Selecione uma categoria</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="descricao-servico">Descrição</label>
+                  <textarea
+                    id="descricao-servico"
+                    placeholder="Descreva o serviço oferecido"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="preco-servico">Preço (R$)</label>
+                  <input
+                    type="number"
+                    id="preco-servico"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ex: 150.00"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="duracao-servico">Duração estimada</label>
+                  <select id="duracao-servico" required>
+                    <option value="15">15 minutos</option>
+                    <option value="30">30 minutos</option>
+                    <option value="60" selected>1 hora</option>
+                    <option value="90">1 hora e 30 minutos</option>
+                    <option value="120">2 horas</option>
+                    <option value="180">3 horas</option>
+                    <option value="240">4 horas</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                  Cadastrar serviço
+                </button>
+              </form>
+            </div>
+
+            <div class="lista-servicos">
+              <h3>Meus serviços cadastrados</h3>
+
+              <div id="lista-meus-servicos"></div>
+            </div>
+          </div>
+
+          <div id="area-pagamentos-profissional" class="hidden">
+            <h2>Pagamentos recebidos</h2>
+            <div id="lista-pagamentos-profissional"></div>
+          </div>
+
+          <div id="area-editar-perfil" class="hidden">
+            <h2>Editar meu perfil</h2>
+
+            <form id="form-editar-perfil">
+              <div class="form-group">
+                <label for="perfil-nome">Nome completo</label>
+                <input
+                  type="text"
+                  id="perfil-nome"
+                  readonly
+                  aria-readonly="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-telefone">Telefone</label>
+                <input type="tel" id="perfil-telefone" />
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-cidade">Cidade</label>
+                <input type="text" id="perfil-cidade" />
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-descricao">Descrição profissional</label>
+                <textarea id="perfil-descricao"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-experiencia">Anos de experiência</label>
+                <input
+                  type="number"
+                  id="perfil-experiencia"
+                  min="0"
+                  step="1"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-portfolio">Link do portfólio</label>
+                <input
+                  type="url"
+                  id="perfil-portfolio"
+                  placeholder="https://..."
+                />
+              </div>
+
+              <button type="submit" class="btn-primary">
+                Salvar alterações
+              </button>
+
+              <button
+                type="button"
+                id="btn-cancelar-perfil"
+                class="btn-secondary"
+              >
+                Cancelar
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="painel-admin" class="dashboard hidden">
+        <div class="dashboard-topbar">
+          <button
+            id="topbar-notificacoes-admin"
+            class="topbar-bell"
+            type="button"
+            aria-label="Notificações"
+          >
+            <span>🔔</span>
+            <i class="topbar-bell-dot"></i>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="profile-menu-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              <img
+                class="topbar-avatar"
+                data-user-avatar
+                alt="Foto de perfil"
+              />
+              <span class="topbar-user-info">
+                <strong data-user-name>Usuário</strong>
+                <small data-user-role-label>Perfil administrador</small>
+              </span>
+              <span class="profile-menu-arrow">⌄</span>
+            </button>
+
+            <div class="profile-dropdown hidden">
+              <button type="button" data-profile-action="settings">
+                ⚙ Configurações
+              </button>
+              <button type="button" data-profile-action="help">
+                ⓘ Preciso de ajuda
+              </button>
+              <button type="button" data-profile-action="theme">
+                ☀️ Modo claro
+              </button>
+              <button
+                type="button"
+                class="dropdown-logout"
+                data-profile-action="logout"
+              >
+                ⇥ Sair
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-header">
+          <div>
+            <span class="tag">Administração</span>
+            <h1>Painel administrativo</h1>
+            <p>Gerencie as comunicações enviadas pelos usuários.</p>
+          </div>
+        </div>
+        <aside
+          class="dashboard-menu sidebar-menu"
+          aria-label="Menu administrativo"
+        >
+          <a href="#" class="sidebar-brand"> SkillMatch <span>Pro</span> </a>
+          <div class="sidebar-title">ADMINISTRAÇÃO</div>
+          <button
+            id="btn-carregar-denuncias-admin"
+            class="sidebar-link"
+            type="button"
+          >
+            <span>☏</span> Suporte e denúncias
+          </button>
+        </aside>
+        <div class="dashboard-content">
+          <div class="dashboard-section admin-content">
+            <h2>Suporte e denúncias</h2>
+            <p>Gerencie as comunicações enviadas pelos usuários.</p>
+            <div id="lista-denuncias-admin"></div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="area-notificacoes"
+        class="dashboard-section hidden shared-dashboard-area"
+      >
+        <div class="section-heading">
+          <h2>Notificações</h2>
+          <button
+            id="btn-ler-todas-notificacoes"
+            class="btn-secondary"
+            type="button"
+          >
+            Marcar todas como lidas
+          </button>
+        </div>
+        <div id="lista-notificacoes"></div>
+      </section>
+
+      <section
+        id="area-seguranca-conta"
+        class="dashboard-section hidden shared-dashboard-area"
+      >
+        <h2>Segurança e configurações da conta</h2>
+        <form id="form-dados-conta" class="account-form">
+          <h3>Dados pessoais</h3>
+          <div class="form-group">
+            <label for="conta-nome">Nome completo</label
+            ><input
+              id="conta-nome"
+              type="text"
+              maxlength="100"
+              readonly
+              aria-readonly="true"
+            /><small>O nome cadastrado não pode ser alterado.</small>
+          </div>
+          <div class="form-group">
+            <label for="conta-email">E-mail</label
+            ><input id="conta-email" type="email" maxlength="150" required />
+          </div>
+          <div class="form-group">
+            <label for="conta-telefone">Telefone</label
+            ><input id="conta-telefone" type="tel" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label for="conta-cidade">Cidade</label
+            ><input id="conta-cidade" type="text" maxlength="100" />
+          </div>
+          <button class="btn-primary" type="submit">Salvar dados</button>
+        </form>
+        <form id="form-alterar-senha" class="account-form">
+          <h3>Alterar senha</h3>
+          <div class="form-group">
+            <label for="senha-atual">Senha atual</label
+            ><input
+              id="senha-atual"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="senha-nova">Nova senha (mínimo de 8 caracteres)</label
+            ><input
+              id="senha-nova"
+              type="password"
+              minlength="8"
+              maxlength="100"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <button class="btn-primary" type="submit">Alterar senha</button>
+        </form>
+        <form id="form-foto-perfil" class="account-form">
+          <h3>Foto de perfil</h3>
+          <p>
+            Adicione uma foto para que clientes e profissionais possam
+            reconhecer você.
+          </p>
+          <img
+            id="preview-foto-perfil"
+            class="profile-photo-preview"
+            alt="Prévia da foto de perfil"
+          />
+          <label for="arquivo-foto-perfil"
+            >Selecionar foto (JPG, PNG ou WebP, até 4 MB)</label
+          >
+          <input
+            id="arquivo-foto-perfil"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+          />
+          <button class="btn-primary" type="submit">Salvar foto</button>
+        </form>
+        <div class="danger-zone">
+          <h3>Desativar conta</h3>
+          <p>
+            A desativação impede novos acessos. Dados de agendamentos e
+            pagamentos são preservados para manter o histórico das transações.
+          </p>
+          <label for="senha-desativar-conta">Confirme sua senha</label>
+          <input
+            id="senha-desativar-conta"
+            type="password"
+            autocomplete="current-password"
+          />
+          <button id="btn-desativar-conta" class="btn-danger" type="button">
+            Desativar minha conta
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="area-chat"
+        class="dashboard-section hidden shared-dashboard-area"
+      >
+        <h2>Mensagens</h2>
+        <div class="chat-layout">
+          <aside id="lista-conversas" class="chat-conversations"></aside>
+          <div class="chat-window">
+            <div id="chat-mensagens" class="chat-messages">
+              <p>Selecione uma conversa para começar.</p>
+            </div>
+            <form id="form-chat-mensagem" class="chat-send-form">
+              <input
+                id="chat-texto"
+                type="text"
+                maxlength="2000"
+                placeholder="Digite sua mensagem..."
+                required
+              />
+              <button class="btn-primary" type="submit">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="area-suporte"
+        class="dashboard-section hidden shared-dashboard-area"
+      >
+        <h2>Suporte e denúncias</h2>
+        <p>Selecione um agendamento relacionado e descreva o problema.</p>
+        <form id="form-denuncia" class="account-form">
+          <div class="form-group">
+            <label for="denuncia-agendamento">Agendamento</label
+            ><select id="denuncia-agendamento" required>
+              <option value="">Selecione</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="denuncia-categoria">Categoria</label
+            ><select id="denuncia-categoria" required>
+              <option value="">Selecione</option>
+              <option>Comportamento</option>
+              <option>Qualidade do serviço</option>
+              <option>Pagamento</option>
+              <option>Comunicação</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="denuncia-descricao">Descreva o ocorrido</label
+            ><textarea
+              id="denuncia-descricao"
+              minlength="10"
+              maxlength="2000"
+              required
+            ></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Enviar comunicação</button>
+        </form>
+        <h3>Minhas comunicações</h3>
+        <div id="lista-denuncias"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 SkillMatch Pro. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
